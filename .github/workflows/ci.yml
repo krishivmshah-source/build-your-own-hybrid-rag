@@ -1,0 +1,19 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust unit & Recall@10 tests
+        run: cargo test --release
+      - name: Run HNSW & BM25 reproducible benchmark suite
+        run: cargo run --release -- bench
+      - name: Run Python stdlib reference suite
+        run: python3 -m unittest discover -s python_reference -p "*_ref.py"
