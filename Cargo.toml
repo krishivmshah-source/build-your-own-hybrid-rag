@@ -1,0 +1,9 @@
+[package]
+name = "hybrid-rag-from-scratch"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-framework Hybrid Local RAG Engine from scratch: AST-aware chunker, BM25+ with WAND pruning, multi-layer HNSW vector index, Reciprocal Rank Fusion, and CRC32 binary persistence."
+license = "MIT"
+repository = "https://github.com/krishivmshah-source/build-your-own-hybrid-rag"
+
+[dependencies]
